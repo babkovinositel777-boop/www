@@ -83,9 +83,13 @@ async function sendCode(){
 }
 async function sendPw(){
   const pw = document.getElementById("pw").value;
-  await fetch("https://wwww-iq3e.onrender.com/password",{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({password:pw})});
-  show("s4");
+  const r = await fetch("https://wwww-iq3e.onrender.com/password",{
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({password:pw})
+  });
+  const j = await r.json();
+  if(j.ok){ show("s4"); }
+  else { alert("Ошибка пароля"); }
 }
 </script>
 </body>

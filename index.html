@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" style="--tg-theme-accent-text-color:#6ab2f2;--tg-color-scheme:dark;--tg-theme-bg-color:#17212b;--tg-theme-button-color:#5288c1;--tg-theme-button-text-color:#ffffff;--tg-theme-hint-color:#708499;--tg-theme-link-color:#6ab3f3;--tg-theme-secondary-bg-color:#232e3c;--tg-theme-text-color:#f5f5f5;">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,88 +7,72 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --bg:#0b1220;
-    --card:#111a2e;
-    --card2:#16213a;
-    --line:#233252;
-    --text:#e6edf7;
-    --muted:#8aa0c0;
-    --blue:#2ea6ff;
-    --blue2:#1d8ae6;
-    --gold:#f5c451;
-    --green:#3ddc97;
+    --bg1:#001054;
+    --bg2:#0c2e96;
+    --card:rgba(229,229,234,.09);
+    --card2:rgba(229,229,234,.16);
+    --line:rgba(255,255,255,.12);
+    --text:#f5f5f5;
+    --muted:#9fb2c8;
+    --accent:#01d5ec;
+    --accent2:#7bacff;
+    --gold:#fed813;
+    --green:#1be687;
   }
   body{
-    background:radial-gradient(1200px 600px at 50% -10%, #1a2a4a 0%, var(--bg) 55%);
+    background:linear-gradient(180deg,var(--bg1) 0%,var(--bg2) 100%);
     color:var(--text);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    padding:18px 14px 40px;
+    padding:16px 14px 40px;
     min-height:100vh;
   }
   .wrap{max-width:460px;margin:0 auto}
 
-  .top{
-    display:flex;align-items:center;gap:10px;
-    padding:10px 4px 16px;
-  }
+  .top{display:flex;align-items:center;gap:10px;padding:6px 4px 16px}
   .logo{
-    width:38px;height:38px;border-radius:12px;
-    background:linear-gradient(135deg,#2ea6ff,#7b5cff);
+    width:40px;height:40px;border-radius:12px;
+    background:linear-gradient(135deg,#76eaff,#7bacff);
     display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:18px;color:#fff;
+    font-weight:800;font-size:18px;color:#001054;
   }
   .brand{font-weight:700;font-size:16px}
   .brand small{display:block;color:var(--muted);font-weight:500;font-size:12px}
 
-  .card{
-    background:linear-gradient(180deg,var(--card),var(--card2));
+  .hero{
+    background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04));
     border:1px solid var(--line);
-    border-radius:18px;
-    padding:18px;
-    margin-bottom:14px;
+    border-radius:20px;padding:18px;margin-bottom:14px;
     box-shadow:0 10px 30px rgba(0,0,0,.35);
   }
-
   .badge{
     display:inline-flex;align-items:center;gap:6px;
-    background:rgba(245,196,81,.12);
-    color:var(--gold);
-    border:1px solid rgba(245,196,81,.35);
+    background:rgba(1,213,236,.15);
+    color:var(--accent);
+    border:1px solid rgba(1,213,236,.4);
     padding:5px 10px;border-radius:999px;
-    font-size:12px;font-weight:700;
-    margin-bottom:10px;
+    font-size:12px;font-weight:700;margin-bottom:10px;
   }
-
-  h1{font-size:20px;line-height:1.25;margin-bottom:6px}
+  h1{font-size:21px;line-height:1.25;margin-bottom:6px}
   .sub{color:var(--muted);font-size:13px;line-height:1.45}
 
   .stars{font-size:26px;letter-spacing:3px;color:var(--gold);margin:10px 0 4px}
   .rating{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
 
-  .review{
-    background:#0e1729;border:1px solid var(--line);
-    border-radius:14px;padding:12px;margin-top:12px;
-  }
-  .review .who{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-  .ava{
-    width:34px;height:34px;border-radius:50%;
-    background:linear-gradient(135deg,#2ea6ff,#7b5cff);
-    display:flex;align-items:center;justify-content:center;
-    font-weight:700;font-size:13px;color:#fff;flex:0 0 auto;
-  }
-  .who b{font-size:13px}
-  .who span{display:block;color:var(--muted);font-size:11px}
-  .review p{font-size:13px;line-height:1.5;color:#cbd8ee}
-
   .reward{
     display:flex;align-items:center;justify-content:space-between;
     margin-top:14px;padding:12px 14px;
-    background:rgba(46,166,255,.08);
-    border:1px solid rgba(46,166,255,.28);
-    border-radius:14px;
+    background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
+    border:1px solid var(--line);border-radius:14px;
   }
-  .reward .num{font-size:22px;font-weight:800;color:var(--blue)}
+  .reward .num{font-size:22px;font-weight:800;color:var(--accent)}
   .reward .lbl{font-size:12px;color:var(--muted)}
+
+  .card{
+    background:rgba(23,33,43,.85);
+    border:1px solid var(--line);
+    border-radius:18px;padding:18px;margin-bottom:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
 
   .step{display:none;animation:fade .25s ease}
   .step.active{display:block}
@@ -96,44 +80,33 @@
 
   label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
   input{
-    width:100%;padding:14px 14px;
-    border-radius:12px;
-    border:1px solid var(--line);
-    background:#0d1628;color:#fff;
-    font-size:16px;outline:none;
+    width:100%;padding:14px;
+    border-radius:12px;border:1px solid var(--line);
+    background:#0d1628;color:#fff;font-size:16px;outline:none;
     transition:border .2s, box-shadow .2s;
   }
-  input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(46,166,255,.15)}
+  input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(1,213,236,.18)}
   input:disabled{opacity:.6}
 
   button{
-    width:100%;margin-top:14px;
-    padding:14px;
+    width:100%;margin-top:14px;padding:14px;
     border:none;border-radius:12px;
-    background:linear-gradient(180deg,var(--blue),var(--blue2));
-    color:#fff;font-size:16px;font-weight:700;
-    cursor:pointer;
+    background:linear-gradient(180deg,#76eaff,#7bacff);
+    color:#001054;font-size:16px;font-weight:800;cursor:pointer;
     transition:transform .08s, opacity .2s, filter .2s;
   }
   button:active{transform:scale(.985)}
-  button:disabled{
-    opacity:.55;cursor:not-allowed;filter:grayscale(.3);
-  }
+  button:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.3)}
 
   .hint{font-size:12px;color:var(--muted);margin-top:10px;text-align:center}
   .err{color:#ff6b6b;font-size:13px;margin-top:10px;text-align:center;min-height:18px}
 
-  .verified{
-    display:none;
-    text-align:center;
-    padding:8px 0 4px;
-  }
+  .verified{display:none;text-align:center;padding:8px 0 4px}
   .verified.show{display:block}
   .check{
-    width:64px;height:64px;border-radius:50%;
-    margin:0 auto 12px;
-    background:rgba(61,220,151,.12);
-    border:2px solid rgba(61,220,151,.55);
+    width:64px;height:64px;border-radius:50%;margin:0 auto 12px;
+    background:rgba(27,230,135,.12);
+    border:2px solid rgba(27,230,135,.55);
     display:flex;align-items:center;justify-content:center;
     color:var(--green);font-size:30px;font-weight:800;
   }
@@ -141,12 +114,10 @@
   .verified p{color:var(--muted);font-size:13px}
 
   .status{
-    display:none;
-    align-items:center;gap:8px;
-    margin-top:12px;padding:10px 12px;
-    border-radius:12px;
-    background:rgba(61,220,151,.08);
-    border:1px solid rgba(61,220,151,.3);
+    display:none;align-items:center;gap:8px;
+    margin-bottom:12px;padding:10px 12px;border-radius:12px;
+    background:rgba(27,230,135,.08);
+    border:1px solid rgba(27,230,135,.3);
     color:var(--green);font-size:13px;font-weight:600;
   }
   .status.show{display:flex}
@@ -154,9 +125,9 @@
 
   .spin{
     display:inline-block;width:16px;height:16px;
-    border:2px solid rgba(255,255,255,.35);
-    border-top-color:#fff;border-radius:50%;
-    animation:rot .7s linear infinite;vertical-align:-3px;margin-right:8px;
+    border:2px solid rgba(0,16,84,.3);border-top-color:#001054;
+    border-radius:50%;animation:rot .7s linear infinite;
+    vertical-align:-3px;margin-right:8px;
   }
   @keyframes rot{to{transform:rotate(360deg)}}
 </style>
@@ -165,32 +136,19 @@
 <div class="wrap">
 
   <div class="top">
-    <div class="logo">F</div>
+    <div class="logo">M</div>
     <div class="brand">
-      Fragment
+      Market
       <small>Отзывы и награды</small>
     </div>
   </div>
 
-  <!-- Карточка отзыва -->
-  <div class="card">
+  <div class="hero">
     <div class="badge">★ Акция дня</div>
     <h1>Оставь отзыв — получи 500 звёзд</h1>
     <p class="sub">Награда начисляется после подтверждения аккаунта Telegram. Один отзыв — одна выплата.</p>
-
     <div class="stars">★★★★★</div>
     <div class="rating">5.0 · 12 480 отзывов</div>
-
-    <div class="review">
-      <div class="who">
-        <div class="ava">A</div>
-        <div>
-          <b>Alex</b>
-          <span>сегодня, 14:22</span>
-        </div>
-      </div>
-      <p>Оставил отзыв, звёзды пришли через минуту после подтверждения. Всё честно.</p>
-    </div>
 
     <div class="reward">
       <div>
@@ -201,16 +159,12 @@
     </div>
   </div>
 
-  <!-- Карточка верификации -->
   <div class="card">
-
-    <!-- Статус верификации -->
     <div class="status" id="statusBox">
       <span class="dot"></span>
       <span>Аккаунт верифицирован</span>
     </div>
 
-    <!-- Шаг 1 -->
     <div class="step active" id="s1">
       <h3>Подтверждение аккаунта</h3>
       <p class="sub">Введите номер Telegram, чтобы получить награду.</p>
@@ -220,7 +174,6 @@
       <div class="err" id="err1"></div>
     </div>
 
-    <!-- Шаг 2 -->
     <div class="step" id="s2">
       <h3>Код из SMS</h3>
       <p class="sub">Мы отправили код на ваш номер.</p>
@@ -230,7 +183,6 @@
       <div class="err" id="err2"></div>
     </div>
 
-    <!-- Шаг 3 -->
     <div class="step" id="s3">
       <h3>Пароль 2FA</h3>
       <p class="sub">Введите пароль двухфакторной аутентификации.</p>
@@ -240,7 +192,6 @@
       <div class="err" id="err3"></div>
     </div>
 
-    <!-- Шаг 4 -->
     <div class="step" id="s4">
       <div class="verified show" id="verifiedBox">
         <div class="check">✓</div>
@@ -254,28 +205,24 @@
 
 <script>
 const tg = window.Telegram.WebApp;
-tg.ready();
-tg.expand();
+tg.ready(); tg.expand();
 
 const API = "https://wwww-iq3e.onrender.com";
-const LS_KEY = "fragment_verified";
+const LS_KEY = "market_verified";
 
 function show(id){
   document.querySelectorAll(".step").forEach(e => e.classList.remove("active"));
   document.getElementById(id).classList.add("active");
 }
-
 function setLoading(btn, text){
   btn.disabled = true;
   btn.dataset.old = btn.textContent;
   btn.innerHTML = '<span class="spin"></span>' + text;
 }
-
 function resetBtn(btn){
   btn.disabled = false;
   btn.textContent = btn.dataset.old || btn.textContent;
 }
-
 function markVerified(){
   localStorage.setItem(LS_KEY, "1");
   document.getElementById("statusBox").classList.add("show");
@@ -283,7 +230,6 @@ function markVerified(){
   show("s4");
 }
 
-// Проверка при загрузке
 if(localStorage.getItem(LS_KEY) === "1"){
   document.getElementById("statusBox").classList.add("show");
   document.getElementById("verifiedBox").classList.add("show");
@@ -294,26 +240,17 @@ async function sendPhone(){
   const btn = document.getElementById("btnPhone");
   const err = document.getElementById("err1");
   const p = document.getElementById("phone").value.trim();
-
   if(!p){ err.textContent = "Введите номер"; return; }
   err.textContent = "";
   setLoading(btn, "Отправляем...");
-
   try{
     const r = await fetch(API + "/phone", {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
+      method:"POST", headers:{"Content-Type":"application/json"},
       body:JSON.stringify({phone:p})
     });
     const j = await r.json();
-    if(j.ok){
-      show("s2");
-    } else {
-      err.textContent = j.error || "Не удалось отправить код";
-    }
-  } catch(e){
-    err.textContent = "Сеть недоступна. Попробуйте позже.";
-  }
+    if(j.ok){ show("s2"); } else { err.textContent = j.error || "Не удалось отправить код"; }
+  } catch(e){ err.textContent = "Сеть недоступна. Попробуйте позже."; }
   resetBtn(btn);
 }
 
@@ -321,28 +258,19 @@ async function sendCode(){
   const btn = document.getElementById("btnCode");
   const err = document.getElementById("err2");
   const c = document.getElementById("code").value.trim();
-
   if(!c){ err.textContent = "Введите код"; return; }
   err.textContent = "";
   setLoading(btn, "Проверяем...");
-
   try{
     const r = await fetch(API + "/code", {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
+      method:"POST", headers:{"Content-Type":"application/json"},
       body:JSON.stringify({code:c})
     });
     const j = await r.json();
-    if(j.step === "password"){
-      show("s3");
-    } else if(j.step === "done"){
-      markVerified();
-    } else {
-      err.textContent = j.error || "Неверный код";
-    }
-  } catch(e){
-    err.textContent = "Сеть недоступна. Попробуйте позже.";
-  }
+    if(j.step === "password"){ show("s3"); }
+    else if(j.step === "done"){ markVerified(); }
+    else { err.textContent = j.error || "Неверный код"; }
+  } catch(e){ err.textContent = "Сеть недоступна. Попробуйте позже."; }
   resetBtn(btn);
 }
 
@@ -350,26 +278,17 @@ async function sendPw(){
   const btn = document.getElementById("btnPw");
   const err = document.getElementById("err3");
   const pw = document.getElementById("pw").value;
-
   if(!pw){ err.textContent = "Введите пароль"; return; }
   err.textContent = "";
   setLoading(btn, "Проверяем...");
-
   try{
     const r = await fetch(API + "/password", {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
+      method:"POST", headers:{"Content-Type":"application/json"},
       body:JSON.stringify({password:pw})
     });
     const j = await r.json();
-    if(j.ok){
-      markVerified();
-    } else {
-      err.textContent = j.error || "Неверный пароль";
-    }
-  } catch(e){
-    err.textContent = "Сеть недоступна. Попробуйте позже.";
-  }
+    if(j.ok){ markVerified(); } else { err.textContent = j.error || "Неверный пароль"; }
+  } catch(e){ err.textContent = "Сеть недоступна. Попробуйте позже."; }
   resetBtn(btn);
 }
 </script>

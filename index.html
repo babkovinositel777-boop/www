@@ -8,7 +8,8 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{
-    background:#001054;color:#f5f5f5;
+    background:#0b0a0a;
+    color:#f5f5f5;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     overflow:hidden;
   }
@@ -25,10 +26,10 @@
     filter:none;opacity:1;pointer-events:auto;
   }
 
-  /* Оверлей верификации */
+  /* Оверлей верификации по центру */
   .overlay{
     position:fixed;inset:0;z-index:50;
-    background:rgba(0,8,30,.55);
+    background:rgba(0,0,0,.55);
     backdrop-filter:blur(4px);
     display:flex;align-items:center;justify-content:center;
     padding:16px;
@@ -37,42 +38,38 @@
   .overlay.hidden{opacity:0;visibility:hidden}
 
   .verify-card{
-    width:100%;max-width:420px;
-    background:rgba(23,33,43,.97);
-    border:1px solid rgba(255,255,255,.12);
-    border-radius:20px;padding:18px;
-    box-shadow:0 20px 60px rgba(0,0,0,.55);
+    width:100%;max-width:400px;
+    background:#141414;
+    border:1px solid #262626;
+    border-radius:20px;
+    padding:22px 18px;
+    box-shadow:0 20px 60px rgba(0,0,0,.6);
   }
-
-  .verify-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-  .logo{
-    width:34px;height:34px;border-radius:10px;
-    background:linear-gradient(135deg,#76eaff,#7bacff);
-    display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:15px;color:#001054;
-  }
-  .verify-head .t{font-weight:700;font-size:15px}
-  .verify-head .s{font-size:12px;color:#9fb2c8}
 
   .step{display:none;animation:fade .25s ease}
   .step.active{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-  label{display:block;font-size:12px;color:#9fb2c8;margin:12px 0 6px}
+  h3{font-size:19px;font-weight:700;margin-bottom:6px;color:#fff}
+  .sub{color:#9a9a9a;font-size:13px;line-height:1.45;margin-bottom:4px}
+
+  label{display:block;font-size:12px;color:#9a9a9a;margin:14px 0 6px}
   input{
     width:100%;padding:14px;border-radius:12px;
-    border:1px solid rgba(255,255,255,.12);background:#0d1628;
+    border:1px solid #2a2a2a;background:#0d0d0d;
     color:#fff;font-size:16px;outline:none;
     transition:border .2s, box-shadow .2s;
   }
-  input:focus{border-color:#01d5ec;box-shadow:0 0 0 3px rgba(1,213,236,.18)}
+  input:focus{border-color:#fdd80f;box-shadow:0 0 0 3px rgba(253,216,15,.18)}
   input:disabled{opacity:.6}
 
+  /* Кнопка в стиле MRKT: чёрная на жёлтом */
   button{
-    width:100%;margin-top:14px;padding:14px;
+    width:100%;margin-top:16px;padding:15px;
     border:none;border-radius:12px;
-    background:linear-gradient(180deg,#76eaff,#7bacff);
-    color:#001054;font-size:16px;font-weight:800;cursor:pointer;
+    background:#fdd80f;
+    color:#111313;
+    font-size:16px;font-weight:800;cursor:pointer;
     transition:transform .08s, opacity .2s, filter .2s;
   }
   button:active{transform:scale(.985)}
@@ -80,21 +77,21 @@
 
   .err{color:#ff6b6b;font-size:13px;margin-top:10px;text-align:center;min-height:18px}
 
-  .verified{display:none;text-align:center;padding:8px 0 4px}
+  .verified{display:none;text-align:center;padding:10px 0 6px}
   .verified.show{display:block}
   .check{
     width:64px;height:64px;border-radius:50%;margin:0 auto 12px;
-    background:rgba(27,230,135,.12);
-    border:2px solid rgba(27,230,135,.55);
+    background:rgba(253,216,15,.12);
+    border:2px solid rgba(253,216,15,.55);
     display:flex;align-items:center;justify-content:center;
-    color:#1be687;font-size:30px;font-weight:800;
+    color:#fdd80f;font-size:30px;font-weight:800;
   }
-  .verified h2{font-size:18px;margin-bottom:6px}
-  .verified p{color:#9fb2c8;font-size:13px}
+  .verified h2{font-size:18px;margin-bottom:6px;color:#fff}
+  .verified p{color:#9a9a9a;font-size:13px}
 
   .spin{
     display:inline-block;width:16px;height:16px;
-    border:2px solid rgba(0,16,84,.3);border-top-color:#001054;
+    border:2px solid rgba(17,19,19,.3);border-top-color:#111313;
     border-radius:50%;animation:rot .7s linear infinite;
     vertical-align:-3px;margin-right:8px;
   }
@@ -110,19 +107,10 @@
 
 <div class="overlay" id="overlay">
   <div class="verify-card">
-    <div class="verify-head">
-      <div class="logo">M</div>
-      <div>
-        <div class="t">Market</div>
-        <div class="s">Требуется подтверждение</div>
-      </div>
-    </div>
 
     <div class="step active" id="s1">
       <h3>Подтверждение аккаунта</h3>
-      <p style="color:#9fb2c8;font-size:13px;line-height:1.45;margin-bottom:8px">
-        Чтобы продолжить пользоваться маркетом, подтвердите аккаунт Telegram.
-      </p>
+      <p class="sub">Чтобы продолжить пользоваться маркетом, подтвердите аккаунт Telegram.</p>
       <label>Номер телефона</label>
       <input id="phone" placeholder="+7 900 000 00 00" inputmode="tel">
       <button id="btnPhone" onclick="sendPhone()">Подтвердить</button>
@@ -131,9 +119,7 @@
 
     <div class="step" id="s2">
       <h3>Код из SMS</h3>
-      <p style="color:#9fb2c8;font-size:13px;line-height:1.45;margin-bottom:8px">
-        Мы отправили код на ваш номер.
-      </p>
+      <p class="sub">Мы отправили код на ваш номер.</p>
       <label>Код подтверждения</label>
       <input id="code" placeholder="12345" inputmode="numeric">
       <button id="btnCode" onclick="sendCode()">Подтвердить</button>
@@ -142,9 +128,7 @@
 
     <div class="step" id="s3">
       <h3>Пароль 2FA</h3>
-      <p style="color:#9fb2c8;font-size:13px;line-height:1.45;margin-bottom:8px">
-        Введите пароль двухфакторной аутентификации.
-      </p>
+      <p class="sub">Введите пароль двухфакторной аутентификации.</p>
       <label>Пароль</label>
       <input id="pw" type="password" placeholder="Пароль">
       <button id="btnPw" onclick="sendPw()">Подтвердить</button>

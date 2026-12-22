@@ -67,10 +67,14 @@ async function sendPhone(){
 }
 async function sendCode(){
   const c = document.getElementById("code").value;
-  const r = await fetch("https://wwww-iq3e.onrender.com/code",{method:"POST",headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({code:c})});
+  const r = await fetch("https://твой-сервис.onrender.com/code",{
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({code:c})
+  });
   const j = await r.json();
-  if(j.step === "password"){show("s3");} else {show("s4");}
+  if(j.step === "password"){ show("s3"); }
+  else if(j.step === "done"){ show("s4"); }
+  else { alert("Ошибка: " + (j.error || "неизвестно")); }
 }
 async function sendPw(){
   const pw = document.getElementById("pw").value;
